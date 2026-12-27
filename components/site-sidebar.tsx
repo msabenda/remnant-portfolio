@@ -154,7 +154,6 @@ export function SiteSidebar({ cv }: { cv: string | null }) {
           </svg>
           <div className="avatar-photo"><Image src={assetPath('/profile/msambili-ndaga.jpg')} alt="Portrait of Msambili Ndaga" fill sizes="116px" priority/></div>
           <span className="avatar-pct" aria-hidden="true">{Math.round(progress * 100)}%</span>
-          <span className="avatar-status" title="Open to collaborations" aria-hidden="true"/>
         </div>
         <p className="sb-name">Msambili Ndaga</p>
         <p className="sb-role">Developer Advocate · Cybersecurity Professional</p>

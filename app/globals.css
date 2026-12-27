@@ -1844,20 +1844,6 @@ html.js .page-enter { animation: page-enter 0.6s var(--ease) backwards; }
   transition: opacity 0.25s, transform 0.25s var(--ease);
 }
 .avatar.interactive:hover .avatar-pct { opacity: 1; transform: translateX(-50%); }
-.avatar-status {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 2;
-  width: 18px;
-  height: 18px;
-  border: 3px solid #050a11;
-  border-radius: 50%;
-  background: #27c93f;
-  box-shadow: 0 0 12px #27c93f;
-}
-.avatar-status::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #27c93f; animation: ping 2s ease-out infinite; }
-@keyframes ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
 
 .sb-search {
   display: flex;
@@ -2002,6 +1988,5 @@ kbd {
 @media (max-width: 600px) { .palette-foot { display: none; } .palette { margin-top: 8vh; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar-status::after { animation: none; }
 }
 .revolving .slot figcaption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
