@@ -8,14 +8,14 @@ export const profile = {
   email: 'msabenda2@gmail.com',
   socials: [
     { label: 'GitHub', handle: '@msabenda', href: 'https://github.com/msabenda' },
-    { label: 'LinkedIn', handle: '/in/msambili-ndaga', href: 'https://linkedin.com/in/msambili-ndaga' },
+    { label: 'LinkedIn', handle: '/in/msambili-ndaga-b55373229', href: 'https://www.linkedin.com/in/msambili-ndaga-b55373229/' },
     { label: 'X', handle: '@msa2benda', href: 'https://twitter.com/msa2benda' },
     { label: 'Email', handle: 'msabenda2@gmail.com', href: 'mailto:msabenda2@gmail.com' },
   ],
 } as const;
 
 export const works = [
-  { slug: 'apicon-tanzania', index: '01', type: 'Founder case study', title: 'APICon Tanzania', eyebrow: 'Ecosystem infrastructure', description: 'Building a platform for developers, security practitioners, product teams, and technology leaders to learn, connect, and shape Tanzania’s API ecosystem.', tags: ['Community', 'Developer advocacy', 'APIs'], status: 'Founder role confirmed · impact details pending' },
+  { slug: 'apicon-tanzania', index: '01', type: 'Community case study', title: 'APICon Tanzania', eyebrow: 'Ecosystem infrastructure', description: 'Building a platform for developers, security practitioners, product teams, and technology leaders to learn, connect, and shape Tanzania’s API ecosystem.', tags: ['Community', 'Developer advocacy', 'APIs'], status: 'Community Lead role confirmed · impact details pending' },
   { slug: 'api-security-practice', index: '02', type: 'Security practice', title: 'Testing the trust boundaries behind modern APIs', eyebrow: 'API security', description: 'A publication-safe view of an assessment practice grounded in authorization, business logic, identity, and the OWASP API Security Top 10.', tags: ['REST', 'GraphQL', 'OAuth 2.0'], status: 'Case-study evidence required' },
   { slug: 'agentic-ai-research', index: '03', type: 'Research direction', title: 'Constraining agents before capability becomes exposure', eyebrow: 'Agentic AI security', description: 'Researching prompt injection, unsafe tool use, excessive agency, memory poisoning, and authorization boundaries for AI agents.', tags: ['Agents', 'Tool boundaries', 'Prompt injection'], status: 'Research artifacts required' },
 ] as const;
@@ -30,16 +30,18 @@ export const articles = [
   { slug: 'the-agentic-era-autonomy-needs-accountability', title: 'The Agentic Era: Autonomy Needs Accountability', date: '2026-10-06', category: 'Agentic AI security', description: 'How AI agents are changing software - and why identity, secure APIs, least privilege, and human oversight must evolve with them.', image: assetPath('/assets/images/blog/agentic-era-autonomy.jpg'), legacyId: 7 },
 ] as const;
 
-export const roles = [
+export const roles: readonly { organization: string; role: string; period?: string; detail: string }[] = [
   { organization: 'NEUROTECH AFRICA', role: 'Developer Advocate', detail: 'Supporting developers integrating Snippe and Ghala through technical guides, API integrations, workshops, and hands-on onboarding.' },
-  { organization: 'APICon Tanzania', role: 'Founder & Community Lead', detail: 'Driving regional initiatives in API Security, DevSecOps, software engineering, and developer community growth.' },
+  { organization: 'APICon Tanzania', role: 'Community Lead', period: '2026 – Present', detail: 'Driving regional initiatives in API Security, DevSecOps, software engineering, and developer community growth.' },
   { organization: 'NICE Cyber Careers COI · NIST', role: 'Community Contributor', detail: 'Contributing to cybersecurity workforce conversations and advocating for the NICE Framework (NIST SP 800-181); formerly a NICE Career Ambassador.' },
   { organization: 'DIT – CEBOT Horizons Alliance', role: 'Deputy Chief of Staff · Governance Artifacts Fellow', detail: 'Helping shape governance artifacts, institutional standards, and organizational practice.' },
-  { organization: 'Cyber Club DIT', role: 'President', detail: 'Mentoring aspiring cybersecurity talent through practical technical learning and community leadership.' },
-  { organization: 'Zone Labs at DIT', role: 'Ambassador', detail: 'Representing Zone Labs within the DIT community and helping connect students with cybersecurity learning, practical opportunities, and industry engagement.' },
+  { organization: 'Cyber Club DIT', role: 'President', period: '2024 – 2026', detail: 'Served two years mentoring aspiring cybersecurity talent through practical technical learning and community leadership.' },
+  { organization: 'Zone Labs at DIT', role: 'Ambassador', period: 'Present', detail: 'Representing Zone Labs within the DIT community and helping connect students with cybersecurity learning, practical opportunities, and industry engagement.' },
 ] as const;
 
 export const credentials = [
+  'API Security Certified Professional (ASCP)',
+  'Certified AI Red Team Analyst',
   'Certified API Red Team Analyst (CARTA)',
   'API Security Certified Associate (ASCA)',
 ] as const;
@@ -52,13 +54,34 @@ export const expertise = [
   { code: 'COMMUNITY', title: 'Ecosystem Building', text: 'APICon Tanzania, mentorship, events, partnerships, and access to practical API knowledge.' },
 ] as const;
 
-export const featuredProjects = [
-  { title: 'Ch3ck3r SAST', label: 'VS Code security extension', description: 'A local-first static application security testing tool with OWASP API Top 10 rules, OpenAPI analysis, SARIF reporting, and secure CI release evidence.', href: 'https://github.com/msabenda/ch3ck3r', tags: ['SAST', 'API Security', 'VS Code'] },
-  { title: 'Reviewer', label: 'Secure code review training', description: 'An open-source training platform for identifying and remediating vulnerable web, API, AI, and MCP code through realistic review challenges.', href: 'https://github.com/msabenda/reviewer', tags: ['Secure Code Review', 'OWASP', 'AI Security'] },
-  { title: 'Postman API Testing Framework', label: 'API testing and security lab', description: 'Postman and Newman automation with mock environments, CI reporting, and a localhost-only service for comparing secure and vulnerable API behavior.', href: 'https://github.com/msabenda/postman-api-testing-framework', tags: ['Postman', 'Newman', 'Security Testing'] },
-  { title: 'API Finder Extension', label: 'Chrome extension', description: 'Passive API reconnaissance with endpoint discovery, request analysis, findings export, and a built-in request tester.', href: 'https://github.com/msabenda/api-finder', tags: ['Reconnaissance', 'Browser Extension', 'Open Source'] },
-  { title: 'API Guardian Game', label: 'Interactive learning platform', description: 'A hands-on API security learning experience built around real-world attack scenarios and defensive decisions.', href: 'https://api-guardian-game.onrender.com/', tags: ['API Security', 'Education', 'Interactive'] },
-] as const;
+export type Project = {
+  slug: string;
+  title: string;
+  label: string;
+  description: string;
+  /** What gap the project addresses. */
+  problem: string;
+  role: string;
+  tags: readonly string[];
+  /** Public repository, when the source is open. */
+  repo?: string;
+  /** Live site or demo. */
+  demo?: string;
+  /** Screenshot in /public, e.g. /assets/images/projects/ch3ck3r.png. A styled cover is shown until one is added. */
+  image?: string;
+  /** Measured result (users, installs, findings). Leave unset until there is a real figure. */
+  outcome?: string;
+  /** Primary link for cards: the demo if there is one, otherwise the repository. */
+  href: string;
+};
+
+export const featuredProjects: readonly Project[] = [
+  { slug: 'ch3ck3r-sast', title: 'Ch3ck3r SAST', label: 'VS Code security extension', description: 'A local-first static application security testing tool with OWASP API Top 10 rules, OpenAPI analysis, SARIF reporting, and secure CI release evidence.', problem: 'API security issues are cheapest to fix in the editor, but most scanners run late in CI or send code to a cloud service.', role: 'Creator and maintainer', tags: ['SAST', 'API Security', 'VS Code'], repo: 'https://github.com/msabenda/ch3ck3r', href: 'https://github.com/msabenda/ch3ck3r' },
+  { slug: 'reviewer', title: 'Reviewer', label: 'Secure code review training', description: 'An open-source training platform for identifying and remediating vulnerable web, API, AI, and MCP code through realistic review challenges.', problem: 'Developers rarely get structured practice spotting vulnerable code, especially in newer AI and MCP integrations.', role: 'Creator and maintainer', tags: ['Secure Code Review', 'OWASP', 'AI Security'], repo: 'https://github.com/msabenda/reviewer', href: 'https://github.com/msabenda/reviewer' },
+  { slug: 'api-finder', title: 'API Finder Extension', label: 'Chrome extension', description: 'Passive API reconnaissance with endpoint discovery, request analysis, findings export, and a built-in request tester.', problem: 'Mapping the APIs behind a web application by hand is slow and easy to get incomplete during an assessment.', role: 'Creator and maintainer', tags: ['Reconnaissance', 'Browser Extension', 'Open Source'], repo: 'https://github.com/msabenda/api-finder', href: 'https://github.com/msabenda/api-finder' },
+  { slug: 'postman-api-testing-framework', title: 'Postman API Testing Framework', label: 'API testing and security lab', description: 'Postman and Newman automation with mock environments, CI reporting, and a localhost-only service for comparing secure and vulnerable API behavior.', problem: 'Teams need a safe, repeatable way to see how secure and vulnerable API behaviour differ before testing real systems.', role: 'Creator and maintainer', tags: ['Postman', 'Newman', 'Security Testing'], repo: 'https://github.com/msabenda/postman-api-testing-framework', href: 'https://github.com/msabenda/postman-api-testing-framework' },
+  { slug: 'api-guardian-game', title: 'API Guardian Game', label: 'Interactive learning platform', description: 'A hands-on API security learning experience built around real-world attack scenarios and defensive decisions.', problem: 'API security concepts stick better when learners make attack and defence decisions themselves instead of reading about them.', role: 'Creator', tags: ['API Security', 'Education', 'Interactive'], demo: 'https://api-guardian-game.onrender.com/', href: 'https://api-guardian-game.onrender.com/' },
+];
 
 export const tools = [
   'Postman', 'Burp Suite', 'OWASP ZAP', 'Swagger / OpenAPI', 'GitHub', 'Git',

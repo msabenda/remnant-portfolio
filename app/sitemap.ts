@@ -1,3 +1,3 @@
-import type { MetadataRoute } from 'next'; import { articles } from '@/lib/content';
+import type { MetadataRoute } from 'next'; import { articles, featuredProjects } from '@/lib/content';
 export const dynamic = 'force-static';
-export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000';const routes=['','about','projects','achievements','writing','contact'];return[...routes.map(r=>({url:`${base}/${r}`,lastModified:new Date()})),...articles.map(a=>({url:`${base}/writing/${a.slug}`,lastModified:new Date(a.date)}))]}
+export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000';const routes=['','about','projects','achievements','achievements/gallery','writing','contact'];return[...routes.map(r=>({url:`${base}/${r}`,lastModified:new Date()})),...featuredProjects.map(p=>({url:`${base}/projects/${p.slug}`,lastModified:new Date()})),...articles.map(a=>({url:`${base}/writing/${a.slug}`,lastModified:new Date(a.date)}))]}

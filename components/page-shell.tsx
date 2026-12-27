@@ -1,13 +1,22 @@
-import { PageReveal } from './page-reveal';
+import type { ReactNode } from 'react';
 
-export function PageShell({ index, title, intro, children }: { index: string; title: string; intro: string; children: React.ReactNode }) {
+/** Inner-page frame: grid-lit hero with a ghost word, then the page content. */
+export function PageShell({ index, title, accent, intro, ghost, children }: {
+  index: string;
+  title: string;
+  accent?: string;
+  intro: string;
+  ghost?: string;
+  children: ReactNode;
+}) {
   return <>
-    <PageReveal/>
-    <header className="page-hero shell">
-      <p className="eyebrow">{index}</p>
-      <h1>{title}</h1>
-      <p>{intro}</p>
+    <header className="page-hero" data-ghost={ghost}>
+      <div className="shell">
+        <p className="eyebrow reveal">{index}</p>
+        <h1 className="reveal">{title}{accent && <> <em>{accent}</em></>}</h1>
+        <p className="page-intro reveal">{intro}</p>
+      </div>
     </header>
-    <section className="section shell page-content">{children}</section>
+    <div className="shell page-content">{children}</div>
   </>;
 }

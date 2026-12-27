@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { ArticleProgress } from '@/components/article-progress';
 import { articles } from '@/lib/content';
 import { renderPost } from '@/lib/markdown';
 
@@ -28,7 +27,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const nextArticle = articles[(articleIndex + 1) % articles.length];
 
   return <>
-    <ArticleProgress/>
     <header className="article-hero">
       <div className="article-hero-inner shell">
         <Link className="article-back" href="/writing"><ArrowLeft size={15}/> All writing</Link>
@@ -39,14 +37,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div>
     </header>
 
-    <main className="reading-layout shell">
-      <aside className="reading-rail"><span>FIELD NOTE</span><strong>{String(articleIndex + 1).padStart(2, '0')}</strong><i/></aside>
-      <article className="prose reading-prose" dangerouslySetInnerHTML={{ __html: body }}/>
-    </main>
+    <div className="reading-layout shell">
+      <aside className="reading-rail"><span>FIELD NOTE</span><strong className="grad-text">{String(articleIndex + 1).padStart(2, '0')}</strong><i/></aside>
+      <article className="reading-prose" dangerouslySetInnerHTML={{ __html: body }}/>
+    </div>
 
-    <nav className="next-article shell" aria-label="Continue reading">
-      <div><p className="eyebrow">CONTINUE READING</p><h2>{nextArticle.title}</h2></div>
-      <Link className="button" href={`/writing/${nextArticle.slug}`}>Next article <ArrowRight size={16}/></Link>
-    </nav>
+    <div className="shell"><nav className="next-article card" aria-label="Continue reading">
+      <div><p className="eyebrow">Continue reading</p><h2>{nextArticle.title}</h2></div>
+      <Link className="btn btn-primary" href={`/writing/${nextArticle.slug}`}>Next article <ArrowRight size={16}/></Link>
+    </nav></div>
   </>;
 }

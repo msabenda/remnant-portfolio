@@ -1,27 +1,25 @@
-import Image from 'next/image';
+'use client';
+
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { gallery } from '@/lib/profile-data';
+import { GalleryCard, useLightbox } from './profile-gallery';
 
 const previewTitles = [
+  'Speaking at APICon 2026',
   'Tanzania Cybersecurity Community Zone CTF',
   'TCRA Cyberchampions recognition',
-  'Connecting students with Industry Leaders',
 ] as const;
 
 export function GalleryPreview() {
   const preview = previewTitles.map(title => gallery.find(item => item.title === title)!);
+  const { open, lightbox } = useLightbox();
 
   return <>
     <div className="gallery-preview">
-      {preview.map(item => <figure className="gallery-item" key={item.group} tabIndex={0}>
-        <div className={`gallery-media gallery-${item.format ?? 'standard'}`}>
-          <Image src={item.src!} alt={item.alt} fill sizes="(max-width: 800px) 100vw, 33vw"/>
-          <div className="gallery-hover-copy" aria-hidden="true"><strong>{item.group}</strong><span>{item.context}</span></div>
-        </div>
-        <figcaption><div><strong>{item.title}</strong><span>{item.group}</span></div>{item.date && <time>{item.date}</time>}</figcaption>
-      </figure>)}
+      {preview.map(item => <GalleryCard key={item.title} item={{ ...item, format: 'standard' }} onOpen={open} sizes="(max-width: 760px) 100vw, 30vw"/>)}
     </div>
-    <Link className="button gallery-button" href="/achievements/gallery">View the complete gallery <ArrowRight size={16}/></Link>
+    <Link className="btn gallery-more" href="/achievements/gallery">View the complete gallery <ArrowRight size={16}/></Link>
+    {lightbox}
   </>;
 }

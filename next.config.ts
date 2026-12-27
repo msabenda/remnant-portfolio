@@ -28,6 +28,8 @@ const redirects: NonNullable<NextConfig['redirects']> = async () => {
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Lets the contact form fall back to email when there is no server (GitHub Pages).
+  env: { NEXT_PUBLIC_STATIC_EXPORT: isGitHubPages ? 'true' : '' },
   poweredByHeader: false,
   ...(isGitHubPages ? {
     output: 'export' as const,

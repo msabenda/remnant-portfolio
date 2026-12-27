@@ -5,6 +5,8 @@ export type TimelineItem = {
   date: string;
   description: string;
   href?: string;
+  /** Certificates: issuer credential ID, shown when there is no verify link yet. */
+  credentialId?: string;
   demo?: boolean;
 };
 
@@ -13,7 +15,7 @@ export type GalleryItem = {
   alt: string;
   title: string;
   context: string;
-  group: 'Training and Events attended' | 'Tanzania Cybersecurity Community' | 'DIT–CEBOT Horizons Alliance' | 'DIT Cybersecurity Club' | 'Zone Labs at DIT' | 'TCRA Cyberchampions 2026' | 'Cyber Champions 2026';
+  group: 'APICon Tanzania' | 'Training and Events attended' | 'Tanzania Cybersecurity Community' | 'DIT–CEBOT Horizons Alliance' | 'DIT Cybersecurity Club' | 'Zone Labs at DIT' | 'TCRA Cyberchampions 2026' | 'Cyber Champions 2026';
   date?: string;
   href?: string;
   format?: 'wide' | 'standard' | 'square' | 'portrait';
@@ -24,25 +26,29 @@ export type GalleryItem = {
 export const awards: TimelineItem[] = [
   { title: '22nd nationally · TCRA Cyberchampions', organization: 'TCRA Cyberchampions', date: '2026', description: 'Recognized among the national Top 50 winners.' },
   { title: '3rd Place · Cyber Premium League', organization: 'Sanifu', date: '2026', description: 'Led Cyber Club DIT to third place nationally among 20 university teams.' },
+  { title: 'Best Student Award', organization: 'Dar es Salaam Institute of Technology', date: '2025/2026', description: 'Recognized as the best student for the 2025/2026 academic year, the second consecutive year.' },
   { title: 'Best Student Award', organization: 'Dar es Salaam Institute of Technology', date: '2024/2025', description: 'Recognized as the best student for the academic year.' },
   { title: '1st Winner · Artificial Intelligence Training (TOT)', organization: 'Data Safari', date: 'Add date', description: 'Earned first-place recognition during the Data Safari AI Training of Trainers programme.' },
 ];
 
 export const events: TimelineItem[] = [
-  { title: 'Founder & Community Lead', organization: 'APICon Tanzania', date: '2026 · In progress', description: 'Building APICon 2026 as a practical meeting point for developers, security practitioners, product teams, and technology leaders.' },
+  { title: 'Community Lead', organization: 'APICon Tanzania', date: '2026 · In progress', description: 'Building APICon 2026 as a practical meeting point for developers, security practitioners, product teams, and technology leaders.' },
   { title: 'Ambassador', organization: 'Zone Labs at DIT', date: 'Present', description: 'Representing Zone Labs within the DIT community and connecting students with cybersecurity learning, practical opportunities, and industry engagement.' },
 ];
 
 export const education: TimelineItem[] = [
-  { title: 'Bachelor of Engineering · Computer Engineering & Cybersecurity', organization: 'Dar es Salaam Institute of Technology (DIT)', date: 'Expected October 2027', description: 'Best Student Award recipient for the 2024/2025 academic year.' },
+  { title: 'Bachelor of Engineering · Computer Engineering & Cybersecurity', organization: 'Dar es Salaam Institute of Technology (DIT)', date: 'Expected October 2027', description: 'Best Student Award recipient for the 2024/2025 and 2025/2026 academic years.' },
 ];
 
 export const certificates: TimelineItem[] = [
-  { title: 'Certified API Red Team Analyst', organization: 'CyberWarFare Labs', date: 'Issued Apr 2026 · Expires Apr 2029', description: 'Professional certification in offensive API security assessment and red-team methodology.', href: 'https://labs.cyberwarfare.live/credential/achievement/69e99ab4fd9a4d31bda4ae84' },
-  { title: 'API Security Certified Associate', organization: 'Wallarm', date: 'Issued Apr 2026 · Expires Apr 2029', description: 'API security certification covering discovery, common vulnerabilities, testing, and defensive practices.' },
-  { title: 'API Penetration Testing', organization: 'APIsec University', date: 'Add issue date', description: 'Professional API penetration-testing training. Credential link to be added.' },
+  { title: 'API Security Certified Professional (ASCP)', organization: 'APIsec University', date: 'Dec 2026 – Dec 2029', description: 'Professional-level API security certification.', credentialId: 'afa6b4df-5d36-4b18-8cb5-44deea298eff' },
+  { title: 'Certified AI Red Team Analyst', organization: 'CyberWarFare Labs', date: 'Oct 2026 – Jan 2029', description: 'Offensive security certification for red-teaming AI and LLM-powered systems.', credentialId: '6acca9cb03911c6e37d2176c' },
+  { title: 'Certified API Red Team Analyst (CARTA)', organization: 'CyberWarFare Labs', date: 'Apr 2026 – Apr 2029', description: 'Professional certification in offensive API security assessment and red-team methodology.', credentialId: '69e99ab4fd9a4d31bda4ae84' },
+  { title: 'API Security Certified Associate (ASCA)', organization: 'Wallarm', date: 'Apr 2026 – Apr 2029', description: 'API security certification covering discovery, common vulnerabilities, testing, and defense.', credentialId: 'zqrtlgcg3q' },
+  { title: 'Jr Penetration Tester', organization: 'TryHackMe', date: 'Dec 2025 – Dec 2028', description: 'Hands-on junior penetration testing certificate.', credentialId: 'THM-4CYJRQOQA4' },
+  { title: 'API Penetration Testing', organization: 'APIsec University', date: 'Oct 2025', description: 'Professional API penetration-testing training.' },
+  { title: 'Certificate of Participation · H4K-IT Cybersecurity Bootcamp', organization: 'H4K-IT Cybersecurity Community', date: 'Aug 2025', description: 'Completed Cohort 3 of the hands-on H4K-IT cybersecurity bootcamp.' },
   { title: 'Artificial Intelligence Training', organization: 'Data Safari', date: 'Add issue date', description: 'Artificial intelligence training programme. Add the completion evidence.' },
-  { title: 'H4K-IT Cybersecurity Bootcamp', organization: 'H4K-IT', date: '2025', description: 'Completed hands-on cybersecurity bootcamp training.' },
 ];
 
 export const languages = [
@@ -60,6 +66,9 @@ export const keySkills = [
 
 // Add real files to public/gallery, then set src to /gallery/your-file.jpg.
 export const gallery: GalleryItem[] = [
+  { src: assetPath('/gallery/apicon-all.webp'), alt: 'APICon Tanzania 2026 attendees and organisers in a group photograph in front of the API Conference 2026 backdrop', title: 'API Conference 2026', context: 'Community Lead · Bringing the API community together', group: 'APICon Tanzania', date: '2026', format: 'wide' },
+  { src: assetPath('/gallery/apicon-speaking1.webp'), alt: 'Msambili Ndaga speaking on stage at APICon 2026 while presenting an API security risk quiz', title: 'Speaking at APICon 2026', context: 'Speaker · Interactive API security risk session', group: 'APICon Tanzania', date: '2026' },
+  { src: assetPath('/gallery/apisec-speaking.webp'), alt: 'Msambili Ndaga presenting the APIsec University certification path at APICon 2026', title: 'APIsec certification path', context: 'Speaker · Guiding attendees from foundation to hands-on API hacking', group: 'APICon Tanzania', date: '2026' },
   { src: assetPath('/gallery/cybersecurity-community-tanzania.webp'), alt: 'Msambili Ndaga engaging with cybersecurity professionals and community members in Tanzania', title: 'Tanzania Cybersecurity Community Zone CTF', context: 'Knowledge exchange · Professional community engagement', group: 'Tanzania Cybersecurity Community', format: 'wide' },
   { src: assetPath('/gallery/zone-labs-dit-ambassador.webp'), alt: 'Msambili Ndaga receiving a Zone Labs shirt while representing Zone Labs at Dar es Salaam Institute of Technology', title: 'CTF Zone Labs Ambassador at DIT', context: 'CTF advocacy · Student and industry engagement', group: 'Zone Labs at DIT', format: 'wide' },
   { src: assetPath('/gallery/data-safari-ai-wizards.webp'), alt: 'Msambili Ndaga receiving a certificate during Data Safari AI Wizards training', title: 'Data Safari for AI Wizards', context: 'Artificial intelligence training and recognition', group: 'Training and Events attended', format: 'portrait' },
