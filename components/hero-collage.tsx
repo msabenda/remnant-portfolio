@@ -63,8 +63,6 @@ export function HeroCollage() {
     {photos.map((photo, index) => {
       const slot = slotOf(index);
       return <figure key={photo.src} className={`slot slot-${Math.min(slot, 3)}${photo.face ? ' face' : ''}`} aria-hidden={slot > 2}>
-        {/* Blurred copy fills the frame so the real photo can be shown whole, without cropping. */}
-        {!photo.face && <span className="slot-fill" style={{ backgroundImage: `url(${photo.src})` }} aria-hidden="true"/>}
         <Image src={photo.src} alt={slot === 0 ? photo.alt : ''} fill priority={index < 3} sizes="(max-width: 1080px) 60vw, 26vw"/>
         <figcaption>{photo.caption}</figcaption>
       </figure>;
