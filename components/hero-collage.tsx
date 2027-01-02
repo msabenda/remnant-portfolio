@@ -10,6 +10,9 @@ import { gallery } from '@/lib/profile-data';
 const featured = [
   { src: assetPath('/profile/msambili-ndaga.jpg'), alt: 'Portrait of Msambili Ndaga', caption: 'Msambili Ndaga', face: true },
   { src: assetPath('/gallery/apicon-speaking1.webp'), alt: 'Msambili Ndaga speaking on stage at APICon 2026', caption: 'APICon · 2026' },
+  { src: assetPath('/gallery/developer-advocate-snippe.webp'), alt: 'Msambili Ndaga at Neurotech Africa', caption: 'Neurotech Africa' },
+  { src: assetPath('/gallery/speaker-aws.webp'), alt: 'Msambili Ndaga speaking at the AWS Student Builder Group', caption: 'AWS Student Builders' },
+  { src: assetPath('/gallery/speaker-gdg.webp'), alt: 'Msambili Ndaga presenting at a Google Developer Groups event', caption: 'GDG · Speaker' },
   { src: assetPath('/gallery/dit-cyber-club-1.webp'), alt: 'Msambili Ndaga speaking at a DIT cybersecurity event', caption: 'Cyber Club DIT' },
   { src: assetPath('/gallery/apisec-speaking.webp'), alt: 'Presenting the APIsec University certification path', caption: 'APIsec path' },
   { src: assetPath('/gallery/dit-cybersecurity-summit-2026.webp'), alt: 'Hosting the DIT Cybersecurity Summit 2026', caption: 'Cyber Summit · 2026' },
@@ -60,6 +63,8 @@ export function HeroCollage() {
     {photos.map((photo, index) => {
       const slot = slotOf(index);
       return <figure key={photo.src} className={`slot slot-${Math.min(slot, 3)}${photo.face ? ' face' : ''}`} aria-hidden={slot > 2}>
+        {/* Blurred copy fills the frame so the real photo can be shown whole, without cropping. */}
+        {!photo.face && <span className="slot-fill" style={{ backgroundImage: `url(${photo.src})` }} aria-hidden="true"/>}
         <Image src={photo.src} alt={slot === 0 ? photo.alt : ''} fill priority={index < 3} sizes="(max-width: 1080px) 60vw, 26vw"/>
         <figcaption>{photo.caption}</figcaption>
       </figure>;

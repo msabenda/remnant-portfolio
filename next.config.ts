@@ -4,7 +4,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 const isGitHubPages = isProduction || process.env.GITHUB_PAGES === 'true';
 // In GitHub Actions the repo name comes from the environment. A repo named "<user>.github.io" is served
 // from the domain root; any other repo is served from "/<repo>".
-const [owner = 'msabenda', repository = 'remnant-portfolio'] = (process.env.GITHUB_REPOSITORY ?? '').split('/').filter(Boolean);
+const [owner = 'msabenda', repository = 'msabenda.github.io'] = (process.env.GITHUB_REPOSITORY ?? '').split('/').filter(Boolean);
 const isUserSite = repository.toLowerCase().endsWith('.github.io');
 const basePath = isGitHubPages && !isUserSite ? `/${repository}` : '';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL

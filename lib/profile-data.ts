@@ -15,7 +15,7 @@ export type GalleryItem = {
   alt: string;
   title: string;
   context: string;
-  group: 'APICon Tanzania' | 'Training and Events attended' | 'Tanzania Cybersecurity Community' | 'DIT–CEBOT Horizons Alliance' | 'DIT Cybersecurity Club' | 'Zone Labs at DIT' | 'TCRA Cyberchampions 2026' | 'Cyber Champions 2026';
+  group: 'Neurotech Africa' | 'Speaking engagements' | 'APICon Tanzania' | 'Training and Events attended' | 'Tanzania Cybersecurity Community' | 'DIT–CEBOT Horizons Alliance' | 'DIT Cybersecurity Club' | 'Zone Labs at DIT' | 'TCRA Cyberchampions 2026' | 'Cyber Champions 2026';
   date?: string;
   href?: string;
   format?: 'wide' | 'standard' | 'square' | 'portrait';
@@ -66,6 +66,11 @@ export const keySkills = [
 
 // Add real files to public/gallery, then set src to /gallery/your-file.jpg.
 export const gallery: GalleryItem[] = [
+  { src: assetPath('/gallery/developer-advocate-snippe.webp'), alt: 'Msambili Ndaga in a Neurotech Africa shirt standing with arms crossed in front of the Neurotech office glass wall', title: 'Developer Advocate at Neurotech Africa', context: 'Developer Advocate · Snippe and Ghala developer experience', group: 'Neurotech Africa', format: 'portrait' },
+  { src: assetPath('/gallery/speaker-aws.webp'), alt: 'Msambili Ndaga speaking with a microphone in front of the AWS Student Builder Group banner at Dar es Salaam Institute of Technology', title: 'Speaking at AWS Student Builder Group', context: 'Speaker · Learn, build, connect with student builders', group: 'Speaking engagements', format: 'wide' },
+  { src: assetPath('/gallery/speaker-gdg.webp'), alt: 'Msambili Ndaga presenting a live demo from a podium at the Confucius Institute during a Google Developer Groups event', title: 'Speaking at Google Developer Groups', context: 'Speaker · Live technical demo for the developer community', group: 'Speaking engagements' },
+  { src: assetPath('/gallery/eng-ndaga.webp'), alt: 'Msambili Ndaga smiling while leading a session in a classroom next to a projector screen and flip chart', title: 'Leading a technical session', context: 'Trainer · Hands-on session with students', group: 'Speaking engagements' },
+  { src: assetPath('/gallery/dit-owasp-dubai-chapter.webp'), alt: 'Msambili Ndaga with Dar es Salaam Institute of Technology students and staff alongside a guest from the OWASP Dubai Chapter', title: 'DIT × OWASP Dubai Chapter', context: 'Community collaboration · Connecting DIT with the global OWASP community', group: 'DIT Cybersecurity Club', format: 'wide' },
   { src: assetPath('/gallery/apicon-all.webp'), alt: 'APICon Tanzania 2026 attendees and organisers in a group photograph in front of the API Conference 2026 backdrop', title: 'API Conference 2026', context: 'Community Lead · Bringing the API community together', group: 'APICon Tanzania', date: '2026', format: 'wide' },
   { src: assetPath('/gallery/apicon-speaking1.webp'), alt: 'Msambili Ndaga speaking on stage at APICon 2026 while presenting an API security risk quiz', title: 'Speaking at APICon 2026', context: 'Speaker · Interactive API security risk session', group: 'APICon Tanzania', date: '2026' },
   { src: assetPath('/gallery/apisec-speaking.webp'), alt: 'Msambili Ndaga presenting the APIsec University certification path at APICon 2026', title: 'APIsec certification path', context: 'Speaker · Guiding attendees from foundation to hands-on API hacking', group: 'APICon Tanzania', date: '2026' },

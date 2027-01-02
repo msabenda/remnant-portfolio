@@ -5,7 +5,7 @@ import { ArrowUpRight, Expand, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { gallery, type GalleryItem } from '@/lib/profile-data';
 
-const groups = ['APICon Tanzania', 'Training and Events attended', 'DIT–CEBOT Horizons Alliance', 'DIT Cybersecurity Club', 'TCRA Cyberchampions 2026', 'Cyber Champions 2026'] as const;
+const groups = ['Neurotech Africa', 'Speaking engagements', 'APICon Tanzania', 'Training and Events attended', 'DIT–CEBOT Horizons Alliance', 'DIT Cybersecurity Club', 'TCRA Cyberchampions 2026', 'Cyber Champions 2026'] as const;
 
 export function GalleryCard({ item, onOpen, sizes, showLink = false }: { item: GalleryItem; onOpen: (item: GalleryItem) => void; sizes: string; showLink?: boolean }) {
   return <figure className="gallery-item reveal">

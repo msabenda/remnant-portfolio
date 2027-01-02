@@ -1990,3 +1990,14 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
 }
 .revolving .slot figcaption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Hero collage: show every photo whole (landscape photos were cropped in the tall frame). */
+.revolving .slot img { object-fit: contain; }
+.revolving .slot.face img { object-fit: cover; }
+.revolving .slot .slot-fill {
+  position: absolute;
+  inset: -24px;
+  background: center / cover no-repeat;
+  filter: blur(22px) brightness(0.55) saturate(1.15);
+  transform: scale(1.08);
+}
