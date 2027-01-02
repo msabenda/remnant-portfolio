@@ -26,20 +26,20 @@ export type GalleryItem = {
 
 // Replace or remove these demo entries when the real information is available.
 export const awards: TimelineItem[] = [
-  { title: '22nd nationally · TCRA Cyberchampions', organization: 'TCRA Cyberchampions', date: '2026', description: 'Recognized among the national Top 50 winners.' },
-  { title: '3rd Place · Cyber Premium League', organization: 'Sanifu', date: '2026', description: 'Led Cyber Club DIT to third place nationally among 20 university teams.' },
-  { title: 'Best Student Award', organization: 'Dar es Salaam Institute of Technology', date: '2025/2026', description: 'Recognized as the best student for the 2025/2026 academic year, the second consecutive year.' },
-  { title: 'Best Student Award', organization: 'Dar es Salaam Institute of Technology', date: '2024/2025', description: 'Recognized as the best student for the academic year.' },
-  { title: '1st Winner · Artificial Intelligence Training (TOT)', organization: 'Data Safari', date: 'Add date', description: 'Earned first-place recognition during the Data Safari AI Training of Trainers programme.' },
+  { title: '22nd nationally · TCRA Cyberchampions', organization: 'TCRA Cyberchampions', date: '2026', description: 'Recognized among the national Top 50 winners.', logo: assetPath('/orgs/tcra.webp') },
+  { title: '3rd Place · Cyber Premium League', organization: 'Sanifu', date: '2026', description: 'Led Cyber Club DIT to third place nationally among 20 university teams.', logo: assetPath('/orgs/sanifu.webp') },
+  { title: 'Best Student Award', organization: 'Dar es Salaam Institute of Technology', date: '2025/2026', description: 'Recognized as the best student for the 2025/2026 academic year, the second consecutive year.', logo: assetPath('/orgs/dit.webp') },
+  { title: 'Best Student Award', organization: 'Dar es Salaam Institute of Technology', date: '2024/2025', description: 'Recognized as the best student for the academic year.', logo: assetPath('/orgs/dit.webp') },
+  { title: '1st Winner · Artificial Intelligence Training (TOT)', organization: 'Data Safari', date: 'Aug 2025', description: 'Earned first-place recognition during the Data Safari AI Training of Trainers programme.', logo: assetPath('/certs/datasafari.webp') },
 ];
 
 export const events: TimelineItem[] = [
-  { title: 'Community Lead', organization: 'APICon Tanzania', date: '2026 · In progress', description: 'Building APICon 2026 as a practical meeting point for developers, security practitioners, product teams, and technology leaders.' },
-  { title: 'Ambassador', organization: 'Zone Labs at DIT', date: 'Present', description: 'Representing Zone Labs within the DIT community and connecting students with cybersecurity learning, practical opportunities, and industry engagement.' },
+  { title: 'Community Lead', organization: 'APICon Tanzania', date: '2026 · In progress', description: 'Building APICon 2026 as a practical meeting point for developers, security practitioners, product teams, and technology leaders.', logo: assetPath('/orgs/apicon-tanzania.webp') },
+  { title: 'Ambassador', organization: 'Zone Labs at DIT', date: 'Present', description: 'Representing Zone Labs within the DIT community and connecting students with cybersecurity learning, practical opportunities, and industry engagement.', logo: assetPath('/orgs/zone-labs.webp') },
 ];
 
 export const education: TimelineItem[] = [
-  { title: 'Bachelor of Engineering · Computer Engineering & Cybersecurity', organization: 'Dar es Salaam Institute of Technology (DIT)', date: 'Expected October 2027', description: 'Best Student Award recipient for the 2024/2025 and 2025/2026 academic years.' },
+  { title: 'Bachelor of Engineering · Computer Engineering & Cybersecurity', organization: 'Dar es Salaam Institute of Technology (DIT)', date: 'Expected October 2027', description: 'Best Student Award recipient for the 2024/2025 and 2025/2026 academic years.', logo: assetPath('/orgs/dit.webp') },
 ];
 
 export const certificates: TimelineItem[] = [
@@ -50,7 +50,7 @@ export const certificates: TimelineItem[] = [
   { title: 'Jr Penetration Tester', organization: 'TryHackMe', date: 'Dec 2025 – Dec 2028', description: 'Hands-on junior penetration testing certificate.', credentialId: 'THM-4CYJRQOQA4', logo: assetPath('/certs/tryhackme.webp') },
   { title: 'API Penetration Testing', organization: 'APIsec University', date: 'Oct 2025', description: 'Professional API penetration-testing training.', logo: assetPath('/certs/apisec-university.webp') },
   { title: 'Certificate of Participation · H4K-IT Cybersecurity Bootcamp', organization: 'H4K-IT Cybersecurity Community', date: 'Aug 2025', description: 'Completed Cohort 3 of the hands-on H4K-IT cybersecurity bootcamp.', logo: assetPath('/certs/h4k-it.webp') },
-  { title: 'Artificial Intelligence Training', organization: 'Data Safari', date: '', description: 'Data Safari for AI Wizards artificial intelligence training programme.', logo: assetPath('/certs/datasafari.webp') },
+  { title: 'Artificial Intelligence Training', organization: 'Data Safari', date: 'Aug 2025', description: 'Data Safari for AI Wizards artificial intelligence training programme.', logo: assetPath('/certs/datasafari.webp') },
 ];
 
 export const languages = [
