@@ -2054,3 +2054,7 @@ kbd {
 .cert-logo.has-img { padding: 5px; background: #fff; border-color: rgba(var(--ac1), 0.35); overflow: hidden; }
 .cert-logo.has-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .cert:hover .cert-logo.has-img { background: #fff; }
+
+/* Experience timeline: real organisation logos (tile images include their own background) */
+.tl-logo.has-img { padding: 0; overflow: hidden; background: #fff; border-color: rgba(var(--ac1), 0.35); }
+.tl-logo.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }

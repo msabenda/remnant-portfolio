@@ -6,6 +6,8 @@ export type TimelineEntry = {
   date?: string;
   description: string;
   href?: string;
+  /** Square organisation logo (public/orgs, ~160px, background included). */
+  logo?: string;
   demo?: boolean;
 };
 
@@ -16,7 +18,10 @@ export function Timeline({ items, compact = false }: { items: readonly TimelineE
   return <ol className={compact ? 'timeline compact' : 'timeline'}>
     {items.map((item, index) => <li key={`${item.title}-${index}`} className="tl-item reveal">
       <article className="tl-card card">
-        {!compact && <span className="tl-logo" aria-hidden="true">{initials(item.organization)}</span>}
+        {!compact && (item.logo
+          // eslint-disable-next-line @next/next/no-img-element -- tiny static logo tile
+          ? <span className="tl-logo has-img"><img src={item.logo} alt={`${item.organization} logo`} width={54} height={54} loading="lazy"/></span>
+          : <span className="tl-logo" aria-hidden="true">{initials(item.organization)}</span>)}
         <div className="tl-body">
           <div className="tl-head">
             <div><p className="tl-org">{item.organization}</p><h3 className="tl-title">{item.title}</h3></div>

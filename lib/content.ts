@@ -31,13 +31,13 @@ export const articles = [
   { slug: 'cloud-security-in-the-agentic-era', title: 'Cloud Security in the Agentic Era: When Your Workloads Start Making Decisions', date: '2027-01-02', category: 'Cloud security', description: 'AI agents now hold cloud credentials and act on their own. An interactive guide to identity, narrow tools, and guardrails that stop autonomous workloads from becoming autonomous incidents.', image: assetPath('/assets/images/blog/cloud-agentic-cover.png'), legacyId: 8 },
 ] as const;
 
-export const roles: readonly { organization: string; role: string; period?: string; detail: string }[] = [
-  { organization: 'NEUROTECH AFRICA', role: 'Developer Advocate', detail: 'Supporting developers integrating Snippe and Ghala through technical guides, API integrations, workshops, and hands-on onboarding.' },
-  { organization: 'APICon Tanzania', role: 'Community Lead', period: '2026 – Present', detail: 'Driving regional initiatives in API Security, DevSecOps, software engineering, and developer community growth.' },
-  { organization: 'NICE Cyber Careers COI · NIST', role: 'Community Contributor', detail: 'Contributing to cybersecurity workforce conversations and advocating for the NICE Framework (NIST SP 800-181); formerly a NICE Career Ambassador.' },
-  { organization: 'DIT – CEBOT Horizons Alliance', role: 'Deputy Chief of Staff · Governance Artifacts Fellow', detail: 'Helping shape governance artifacts, institutional standards, and organizational practice.' },
-  { organization: 'Cyber Club DIT', role: 'President', period: '2024 – 2026', detail: 'Served two years mentoring aspiring cybersecurity talent through practical technical learning and community leadership.' },
-  { organization: 'Zone Labs at DIT', role: 'Ambassador', period: 'Present', detail: 'Representing Zone Labs within the DIT community and helping connect students with cybersecurity learning, practical opportunities, and industry engagement.' },
+export const roles: readonly { organization: string; role: string; period?: string; detail: string; logo?: string }[] = [
+  { organization: 'NEUROTECH AFRICA', role: 'Developer Advocate', detail: 'Supporting developers integrating Snippe and Ghala through technical guides, API integrations, workshops, and hands-on onboarding.', logo: assetPath('/orgs/neurotech-africa.webp') },
+  { organization: 'APICon Tanzania', role: 'Community Lead', period: '2026 – Present', detail: 'Driving regional initiatives in API Security, DevSecOps, software engineering, and developer community growth.', logo: assetPath('/orgs/apicon-tanzania.webp') },
+  { organization: 'NICE Cyber Careers COI · NIST', role: 'Community Contributor', detail: 'Contributing to cybersecurity workforce conversations and advocating for the NICE Framework (NIST SP 800-181); formerly a NICE Career Ambassador.', logo: assetPath('/orgs/nist-nice.webp') },
+  { organization: 'DIT – CEBOT Horizons Alliance', role: 'Deputy Chief of Staff · Governance Artifacts Fellow', detail: 'Helping shape governance artifacts, institutional standards, and organizational practice.', logo: assetPath('/orgs/cebot.webp') },
+  { organization: 'Cyber Club DIT', role: 'President', period: '2024 – 2026', detail: 'Served two years mentoring aspiring cybersecurity talent through practical technical learning and community leadership.', logo: assetPath('/orgs/cyber-club-dit.webp') },
+  { organization: 'Zone Labs at DIT', role: 'Ambassador', period: 'Present', detail: 'Representing Zone Labs within the DIT community and helping connect students with cybersecurity learning, practical opportunities, and industry engagement.', logo: assetPath('/orgs/zone-labs.webp') },
 ] as const;
 
 export const credentials = [

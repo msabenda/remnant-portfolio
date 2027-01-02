@@ -40,7 +40,7 @@ export default function Page() {
 
         <section className="story-block">
           <SectionHead eyebrow="Roles" title={<>Current <em>responsibilities</em></>}/>
-          <Timeline items={roles.map(role => ({ title: role.role, organization: role.organization, date: role.period, description: role.detail }))}/>
+          <Timeline items={roles.map(role => ({ title: role.role, organization: role.organization, date: role.period, description: role.detail, logo: role.logo }))}/>
         </section>
 
         <div className="actions reveal">

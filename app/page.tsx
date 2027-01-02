@@ -99,7 +99,7 @@ export default function Home() {
 
     <section className="section shell" id="experience">
       <SectionHead eyebrow="Experience" ghost="Roles" title={<>Where I build, <em>teach</em>, and lead.</>} action={<Link className="text-link" href="/about">Read my story <ArrowUpRight size={15}/></Link>}/>
-      <Timeline items={roles.map(role => ({ title: role.role, organization: role.organization, date: role.period, description: role.detail }))}/>
+      <Timeline items={roles.map(role => ({ title: role.role, organization: role.organization, date: role.period, description: role.detail, logo: role.logo }))}/>
     </section>
 
     <section className="section shell" id="projects">
