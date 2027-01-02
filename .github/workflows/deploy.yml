@@ -34,6 +34,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Google Apps Script web app URL for the contact form (Settings → Secrets and variables → Actions → Variables).
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
 
       - name: Add .nojekyll
         run: touch out/.nojekyll

@@ -13,8 +13,11 @@ const intents = {
   general: 'General inquiry',
 } as const;
 
-// The static GitHub Pages build has no server route, so the form hands the message to the visitor's email app.
+// The static GitHub Pages build has no server route. With a Google Apps Script endpoint set, messages go
+// straight to a Google Sheet (see integrations/google-sheets). Without one, the form opens the visitor's email app.
 const staticSite = process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true';
+const sheetEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || '';
+const emailOnly = staticSite && !sheetEndpoint;
 
 function mailtoFor(data: Record<string, string>) {
   const subject = `${intents[data.intent as keyof typeof intents] ?? 'Inquiry'} · ${data.name}`;
@@ -25,6 +28,7 @@ function mailtoFor(data: Record<string, string>) {
 export function ContactForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'error'>('idle');
   const [fallback, setFallback] = useState('');
+  const [error, setError] = useState('');
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,16 +37,34 @@ export function ContactForm() {
     const mailto = mailtoFor(data);
     setFallback(mailto);
 
-    if (staticSite) {
+    if (emailOnly) {
       window.location.href = mailto;
       setState('mail');
       return;
     }
 
+    const form = event.currentTarget;
     setState('sending');
+    setError('');
     try {
-      const response = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
-      setState(response.ok ? 'sent' : 'error');
+      let ok = false;
+      if (sheetEndpoint) {
+        // text/plain keeps this a "simple" request, so the browser skips the CORS preflight Apps Script can't answer.
+        const response = await fetch(sheetEndpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...data, intent: intents[data.intent as keyof typeof intents] ?? data.intent, page: window.location.href }),
+          redirect: 'follow',
+        });
+        const result = await response.json().catch(() => ({})) as { ok?: boolean; error?: string };
+        ok = response.ok && result.ok === true;
+        if (!ok && result.error) setError(result.error);
+      } else {
+        const response = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        ok = response.ok;
+      }
+      if (ok) form.reset();
+      setState(ok ? 'sent' : 'error');
     } catch {
       setState('error');
     }
@@ -59,12 +81,12 @@ export function ContactForm() {
     </label>
     <label>Message<textarea name="message" required minLength={20} maxLength={3000} rows={6} placeholder="Share the problem, audience, or outcome you have in mind."/></label>
     <input className="honeypot" name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
-    <button className="btn btn-primary" disabled={state === 'sending'}><Send size={16}/>{state === 'sending' ? 'Sending…' : staticSite ? 'Send via email' : 'Send message'}</button>
-    {staticSite && state === 'idle' && <p className="form-hint">This opens your email app with the message filled in.</p>}
+    <button className="btn btn-primary" disabled={state === 'sending'}><Send size={16}/>{state === 'sending' ? 'Sending…' : emailOnly ? 'Send via email' : 'Send message'}</button>
+    {emailOnly && state === 'idle' && <p className="form-hint">This opens your email app with the message filled in.</p>}
     <p role="status" className="form-status">
       {state === 'sent' && 'Message received. I’ll reply soon.'}
       {state === 'mail' && <>Your email app should open now. If it doesn’t, <a className="text-link" href={fallback}>open the message manually</a> or write to {profile.email}.</>}
-      {state === 'error' && <>The message couldn’t be sent from here. <a className="text-link" href={fallback}>Send it by email instead</a>.</>}
+      {state === 'error' && <>{error || 'The message couldn’t be sent from here.'} <a className="text-link" href={fallback}>Send it by email instead</a>.</>}
     </p>
   </form>;
 }
