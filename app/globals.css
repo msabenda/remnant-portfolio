@@ -2049,3 +2049,8 @@ kbd {
 .reading-prose .audit-bar { position: relative; height: 8px; margin: 12px 0 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .reading-prose .audit-bar::after { content: ""; position: absolute; inset: 0; width: calc(var(--p, 0) * 100%); background: var(--grad); border-radius: inherit; box-shadow: 0 0 12px rgba(var(--ac2), 0.6); transition: width 0.5s var(--ease); }
 .reading-prose .audit-score p { margin: 0; color: var(--text); }
+
+/* Certificate cards with a real issuer logo or badge */
+.cert-logo.has-img { padding: 5px; background: #fff; border-color: rgba(var(--ac1), 0.35); overflow: hidden; }
+.cert-logo.has-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cert:hover .cert-logo.has-img { background: #fff; }

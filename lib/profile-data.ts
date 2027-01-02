@@ -7,6 +7,8 @@ export type TimelineItem = {
   href?: string;
   /** Certificates: issuer credential ID, shown when there is no verify link yet. */
   credentialId?: string;
+  /** Certificates: issuer logo or badge in public/certs (square, ~160px). */
+  logo?: string;
   demo?: boolean;
 };
 
@@ -41,14 +43,14 @@ export const education: TimelineItem[] = [
 ];
 
 export const certificates: TimelineItem[] = [
-  { title: 'API Security Certified Professional (ASCP)', organization: 'APIsec University', date: 'Dec 2026 – Dec 2029', description: 'Professional-level API security certification.', credentialId: 'afa6b4df-5d36-4b18-8cb5-44deea298eff' },
-  { title: 'Certified AI Red Team Analyst', organization: 'CyberWarFare Labs', date: 'Oct 2026 – Jan 2029', description: 'Offensive security certification for red-teaming AI and LLM-powered systems.', credentialId: '6acca9cb03911c6e37d2176c' },
-  { title: 'Certified API Red Team Analyst (CARTA)', organization: 'CyberWarFare Labs', date: 'Apr 2026 – Apr 2029', description: 'Professional certification in offensive API security assessment and red-team methodology.', credentialId: '69e99ab4fd9a4d31bda4ae84' },
-  { title: 'API Security Certified Associate (ASCA)', organization: 'Wallarm', date: 'Apr 2026 – Apr 2029', description: 'API security certification covering discovery, common vulnerabilities, testing, and defense.', credentialId: 'zqrtlgcg3q' },
-  { title: 'Jr Penetration Tester', organization: 'TryHackMe', date: 'Dec 2025 – Dec 2028', description: 'Hands-on junior penetration testing certificate.', credentialId: 'THM-4CYJRQOQA4' },
-  { title: 'API Penetration Testing', organization: 'APIsec University', date: 'Oct 2025', description: 'Professional API penetration-testing training.' },
-  { title: 'Certificate of Participation · H4K-IT Cybersecurity Bootcamp', organization: 'H4K-IT Cybersecurity Community', date: 'Aug 2025', description: 'Completed Cohort 3 of the hands-on H4K-IT cybersecurity bootcamp.' },
-  { title: 'Artificial Intelligence Training', organization: 'Data Safari', date: 'Add issue date', description: 'Artificial intelligence training programme. Add the completion evidence.' },
+  { title: 'API Security Certified Professional (ASCP)', organization: 'APIsec University', date: 'Dec 2026 – Dec 2029', description: 'Professional-level API security certification.', credentialId: 'afa6b4df-5d36-4b18-8cb5-44deea298eff', logo: assetPath('/certs/apisec-university.webp') },
+  { title: 'Certified AI Red Team Analyst', organization: 'CyberWarFare Labs', date: 'Oct 2026 – Jan 2029', description: 'Offensive security certification for red-teaming AI and LLM-powered systems.', credentialId: '6acca9cb03911c6e37d2176c', logo: assetPath('/certs/cyberwarfare-labs.webp') },
+  { title: 'Certified API Red Team Analyst (CARTA)', organization: 'CyberWarFare Labs', date: 'Apr 2026 – Apr 2029', description: 'Professional certification in offensive API security assessment and red-team methodology.', credentialId: '69e99ab4fd9a4d31bda4ae84', logo: assetPath('/certs/cyberwarfare-labs.webp') },
+  { title: 'API Security Certified Associate (ASCA)', organization: 'Wallarm', date: 'Apr 2026 – Apr 2029', description: 'API security certification covering discovery, common vulnerabilities, testing, and defense.', credentialId: 'zqrtlgcg3q', logo: assetPath('/certs/wallarm-asca.webp') },
+  { title: 'Jr Penetration Tester', organization: 'TryHackMe', date: 'Dec 2025 – Dec 2028', description: 'Hands-on junior penetration testing certificate.', credentialId: 'THM-4CYJRQOQA4', logo: assetPath('/certs/tryhackme.webp') },
+  { title: 'API Penetration Testing', organization: 'APIsec University', date: 'Oct 2025', description: 'Professional API penetration-testing training.', logo: assetPath('/certs/apisec-university.webp') },
+  { title: 'Certificate of Participation · H4K-IT Cybersecurity Bootcamp', organization: 'H4K-IT Cybersecurity Community', date: 'Aug 2025', description: 'Completed Cohort 3 of the hands-on H4K-IT cybersecurity bootcamp.', logo: assetPath('/certs/h4k-it.webp') },
+  { title: 'Artificial Intelligence Training', organization: 'Data Safari', date: '', description: 'Data Safari for AI Wizards artificial intelligence training programme.', logo: assetPath('/certs/datasafari.webp') },
 ];
 
 export const languages = [
