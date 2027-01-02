@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { articles } from '@/lib/content';
 import { renderPost } from '@/lib/markdown';
+import { assetPath } from '@/lib/paths';
+import { ArticleInteractions } from '@/components/article-interactions';
 
 export function generateStaticParams() {
   return articles.map(article => ({ slug: article.slug }));
@@ -12,7 +14,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find(item => item.slug === slug);
-  return article ? { title: article.title, description: article.description, alternates: { canonical: `/writing/${article.slug}` } } : {};
+  if (!article) return {};
+  // Link previews (WhatsApp, LinkedIn, X...) only accept JPG/PNG/GIF; other covers fall back to the site card.
+  const previewable = /\.(jpe?g|png|gif)$/i.test(article.image);
+  const images = previewable
+    ? [{ url: article.image, alt: article.title }]
+    : [{ url: assetPath('/opengraph-image.png'), width: 1200, height: 630, alt: 'Msambili Ndaga' }];
+  return {
+    title: article.title,
+    description: article.description,
+    alternates: { canonical: `/writing/${article.slug}` },
+    openGraph: { type: 'article', url: `/writing/${article.slug}`, title: article.title, description: article.description, publishedTime: article.date, authors: ['Msambili Ndaga'], siteName: 'Msambili Ndaga', images },
+    twitter: { card: 'summary_large_image', title: article.title, description: article.description, images },
+  };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -40,6 +54,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <div className="reading-layout shell">
       <aside className="reading-rail"><span>FIELD NOTE</span><strong className="grad-text">{String(articleIndex + 1).padStart(2, '0')}</strong><i/></aside>
       <article className="reading-prose" dangerouslySetInnerHTML={{ __html: body }}/>
+      <ArticleInteractions slug={slug}/>
     </div>
 
     <div className="shell"><nav className="next-article card" aria-label="Continue reading">

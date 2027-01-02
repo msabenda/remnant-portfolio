@@ -1991,3 +1991,61 @@ kbd {
 }
 .revolving .slot figcaption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+
+/* ---------- Article interactions: think reveals, callouts, figures, self-audit ---------- */
+.reading-prose .prose-figure { margin: 44px 0; }
+.reading-prose .prose-figure img { margin: 0; }
+.reading-prose .prose-figure figcaption { margin-top: 12px; color: var(--faint); font: 500 0.78rem/1.6 var(--font-code); letter-spacing: 0.02em; }
+.reading-prose .prose-figure figcaption::before { content: "FIG // "; color: var(--cyan); }
+
+.reading-prose .think {
+  margin: 40px 0; border: 1px solid rgba(var(--ac2), 0.35); border-radius: var(--r-md);
+  background: linear-gradient(135deg, rgba(var(--ac1), 0.08), rgba(var(--ac2), 0.04)); overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.reading-prose .think[open] { border-color: rgba(var(--ac2), 0.7); box-shadow: 0 0 0 4px rgba(var(--ac2), 0.08); }
+.reading-prose .think summary { display: grid; gap: 8px; padding: 22px 26px; cursor: pointer; list-style: none; }
+.reading-prose .think summary::-webkit-details-marker { display: none; }
+.reading-prose .think summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.reading-prose .think-label { color: var(--cyan); font: 600 0.68rem var(--font-code); letter-spacing: 0.14em; text-transform: uppercase; }
+.reading-prose .think-label::before { content: "? "; }
+.reading-prose .think-q { color: var(--text); font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
+.reading-prose .think-cta { justify-self: start; margin-top: 6px; padding: 6px 12px; border: 1px solid rgba(var(--ac2), 0.45); border-radius: 999px; color: var(--cyan); font: 600 0.7rem var(--font-code); letter-spacing: 0.08em; }
+.reading-prose .think-cta::before { content: "Reveal my take ↓"; }
+.reading-prose .think[open] .think-cta::before { content: "Hide ↑"; }
+.reading-prose .think summary:hover .think-cta { background: rgba(var(--ac2), 0.12); }
+.reading-prose .think-body { padding: 4px 26px 20px; border-top: 1px dashed rgba(var(--ac2), 0.3); animation: think-in 0.45s var(--ease); }
+.reading-prose .think-body > :first-child { margin-top: 18px; }
+.reading-prose .think-body p:last-child,
+.reading-prose .think-body ol:last-child,
+.reading-prose .think-body ul:last-child { margin-bottom: 0; }
+@keyframes think-in { from { opacity: 0; transform: translateY(-6px); } }
+
+.reading-prose .callout { margin: 36px 0; padding: 20px 24px; border-radius: var(--r-md); border: 1px solid; }
+.reading-prose .callout p { margin: 0; color: var(--text); }
+.reading-prose .callout p + p { margin-top: 12px; }
+.reading-prose .callout-label { display: block; margin-bottom: 6px; font: 600 0.68rem var(--font-code); letter-spacing: 0.14em; text-transform: uppercase; }
+.reading-prose .callout-tip { border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.07); }
+.reading-prose .callout-tip .callout-label { color: #22c55e; }
+.reading-prose .callout-warning { border-color: rgba(249, 115, 22, 0.4); background: rgba(249, 115, 22, 0.07); }
+.reading-prose .callout-warning .callout-label { color: #f97316; }
+
+.reading-prose ul.audit-list li { padding: 14px 14px 14px 52px; border: 1px solid var(--line); border-radius: var(--r-md); margin-bottom: 10px; cursor: pointer; transition: border-color 0.25s, background 0.25s, color 0.25s; }
+.reading-prose ul.audit-list li::before { display: none; }
+.reading-prose ul.audit-list li:hover { border-color: rgba(var(--ac2), 0.45); }
+.reading-prose ul.audit-list li.is-done { border-color: rgba(var(--ac2), 0.55); background: rgba(var(--ac2), 0.07); color: var(--text); }
+.reading-prose ul.audit-list input[type="checkbox"] {
+  position: absolute; left: 16px; top: 15px; width: 22px; height: 22px; margin: 0; cursor: pointer;
+  appearance: none; border: 1.5px solid rgba(var(--ac2), 0.6); border-radius: 6px; background: transparent; transition: background 0.2s, box-shadow 0.2s;
+}
+.reading-prose ul.audit-list input[type="checkbox"]:checked { background: var(--grad); border-color: transparent; box-shadow: 0 0 12px rgba(var(--ac2), 0.5); }
+.reading-prose ul.audit-list input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border: solid #04121c; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.reading-prose ul.audit-list input[type="checkbox"]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.reading-prose .audit-score { margin: 8px 0 40px; padding: 22px 24px; border: 1px solid rgba(var(--ac1), 0.35); border-radius: var(--r-md); background: var(--soft); }
+.reading-prose .audit-head { display: flex; align-items: baseline; gap: 14px; }
+.reading-prose .audit-head strong { font: 700 2.2rem var(--font-display); color: var(--text); }
+.reading-prose .audit-head strong span { color: var(--faint); font-size: 1.1rem; }
+.reading-prose .audit-head em { color: var(--faint); font: 500 0.72rem var(--font-code); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; }
+.reading-prose .audit-bar { position: relative; height: 8px; margin: 12px 0 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.reading-prose .audit-bar::after { content: ""; position: absolute; inset: 0; width: calc(var(--p, 0) * 100%); background: var(--grad); border-radius: inherit; box-shadow: 0 0 12px rgba(var(--ac2), 0.6); transition: width 0.5s var(--ease); }
+.reading-prose .audit-score p { margin: 0; color: var(--text); }

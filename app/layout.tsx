@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: { default: 'Msambili Ndaga  -  API Security, DevRel & Agentic AI', template: '%s · Msambili Ndaga' },
   description: 'Community Lead of APICon Tanzania, cybersecurity professional, API security specialist, developer advocate, and agentic AI security researcher.',
-  openGraph: { title: 'Msambili Ndaga', description: 'Securing the APIs and AI agents shaping Africa’s digital future.', type: 'website' },
+  openGraph: { title: 'Msambili Ndaga', description: 'Securing the APIs and AI agents shaping Africa’s digital future.', type: 'website', url: '/', siteName: 'Msambili Ndaga', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },
 };
 

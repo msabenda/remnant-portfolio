@@ -17,7 +17,7 @@ import { Timeline } from '@/components/timeline';
 import { ToolGrid } from '@/components/tool-grid';
 import { TypedRoles } from '@/components/typed-roles';
 
-const heroRoles = ['Developer Advocate', 'API Security Specialist', 'Cybersecurity Professional', 'Agentic AI Security Researcher', 'Community Lead, APICon Tanzania'] as const;
+const heroRoles = ['Developer Advocate', 'API Security Specialist', 'Cybersecurity Professional', 'Cloud Security Practitioner', 'Agentic AI Security Researcher', 'Community Lead, APICon Tanzania'] as const;
 
 const focus = [
   { icon: ShieldHalf, kicker: 'Break · Fix · Verify', title: 'API Security', text: 'Finding and fixing broken authorization, business-logic flaws, and identity weaknesses in modern APIs.' },
